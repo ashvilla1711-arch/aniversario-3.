@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti, otra vez 💚</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, Arial;
+        background: linear-gradient(135deg, #f6f8f6, #e4efe6);
+        color: #2f4f34;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .card {
+        width: 90%;
+        max-width: 420px;
+        background: white;
+        border-radius: 20px;
+        padding: 25px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        text-align: center;
+        animation: fade 0.5s ease;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 1.4em;
+        margin-bottom: 15px;
+    }
+
+    p {
+        font-size: 0.95em;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    button {
+        background: #d7ead9;
+        border: none;
+        padding: 12px 20px;
+        border-radius: 14px;
+        cursor: pointer;
+        margin: 5px;
+        font-size: 0.9em;
+    }
+
+    button:active {
+        transform: scale(0.97);
+    }
+
+    .hidden {
+        display: none;
+    }
+
+    @keyframes fade {
+        from {opacity: 0; transform: translateY(10px);}
+        to {opacity: 1; transform: translateY(0);}
+    }
+
+    .heart {
+        font-size: 1.8em;
+        animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+        0% {transform: scale(1);}
+        50% {transform: scale(1.15);}
+        100% {transform: scale(1);}
+    }
+
+    /* BOTÓN SECRETO */
+    .secret {
+        position: absolute;
+        bottom: 10px;
+        right: 10px;
+        font-size: 0.7em;
+        opacity: 0.2;
+        cursor: pointer;
+    }
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <!-- Pantalla 1 -->
+    <div id="pantalla1">
+        <h1>Hola, chaparrita 💚</h1>
+        <p>Quise hacer algo distinto esta vez, ¿sabes?</p>
+        <button onclick="next(1,2)">Empieza aquí</button>
+    </div>
+
+    <!-- Pantalla 2 -->
+    <div id="pantalla2" class="hidden">
+        <h1>¿Sabes qué pienso cuando te veo?</h1>
+        <p>
+            Eres todo lo que siempre quise y le pedí a Dios<br>
+            Eres mi oración hecha persona, lo mejor que Él me pudo dar
+        </p>
+        <button onclick="next(2,3)">Sigue</button>
+    </div>
+
+    <!-- Pantalla 3 -->
+    <div id="pantalla3" class="hidden">
+        <h1>Algo que no te digo tanto</h1>
+        <p>
+            Me siento demasiado afortunada de tener una niña tan maravillosa  
+            y con tantas virtudes a mi lado<br>
+            Eres todo para mí, mi niña<br>
+            Eres todo lo que siempre quise, y eres TÚ<br>
+            Quiero quedarme contigo el resto de mi vida
+        </p>
+        <button onclick="next(3,4)">Otro más</button>
+    </div>
+
+    <!-- Pantalla 4 -->
+    <div id="pantalla4" class="hidden">
+        <h1>Mi parte favorita de todo</h1>
+        <p>
+            Pasar mi vida contigo, indudablemente, ha sido lo mejor de este proceso<br>
+            Amo que seas mi compañera de vida, mi mejor amiga, mi persona favorita<br>
+            Me encanta todo lo que viene de ti… me encantas muchísimo, mi cielo
+        </p>
+        <button onclick="next(4,5)">Último</button>
+    </div>
+
+    <!-- FINAL -->
+    <div id="pantalla5" class="hidden">
+        <h1>Feliz 3 meses, mi amor 💚</h1>
+        <p>
+            Gracias por estar conmigo, por elegirme  
+            y por permitirme estar contigo
+        </p>
+        <div class="heart">💚</div>
+        <p style="margin-top:15px;">
+            3 meses contigo… y quiero todos los que siguen
+        </p>
+    </div>
+
+    <!-- BOTÓN SECRETO -->
+    <div class="secret" onclick="secreto()">...</div>
+
+</div>
+
+<script>
+function next(actual, siguiente) {
+    document.getElementById("pantalla" + actual).classList.add("hidden");
+    document.getElementById("pantalla" + siguiente).classList.remove("hidden");
+}
+
+function secreto() {
+    alert("Si encontraste esto... quiero decirte que eres mi lugar favorito 💚");
+}
+</script>
+
+</body>
+</html>
